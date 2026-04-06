@@ -16,8 +16,7 @@ try {
         CREATE TABLE IF NOT EXISTS users (
             user_id INT AUTO_INCREMENT PRIMARY KEY,
             ustp_id INT,
-            role VARCHAR(20) DEFAULT 'user',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            role VARCHAR(20) DEFAULT 'user'
         )
     ");
 

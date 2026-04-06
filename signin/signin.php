@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['field_empty'] = "fill in all the fields" ;
     }
     if (!is_user_have_data_from_ustp($ustppdo, $username_Id, $password_Id)) { 
-        $errors['you_dont_have_data_from_ustpdata'] = "you dont have data from ustp database please go the the ustp Villa to regester or you have typo input " ;
+        $errors['no_data_from_ustp_or_wrong_input'] = "you dont have data from ustp database please go the the ustp Villa to regester or you haved missed input " ;
     }
     
 
