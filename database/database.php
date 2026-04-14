@@ -20,12 +20,34 @@ try {
             username VARCHAR(50) NOT NULL UNIQUE,
             fullname VARCHAR(100) NOT NULL,
             password VARCHAR(255) NOT NULL,
-            email VARCHAR(100) NOT NULL UNIQUE,
+            email VARCHAR(100) NOT NULL ,
             cellno VARCHAR(20),
             role VARCHAR(20) DEFAULT 'user',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     ");
+
+
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE username = ?");
+    $stmt->execute(['admin']);
+    $exists = $stmt->fetchColumn();
+
+    if (!$exists) {
+        $stmt = $pdo->prepare("
+            INSERT INTO users (ustp_id, username, fullname, password, email, cellno, role)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        ");
+
+        $stmt->execute([
+            696969,
+            'admin',
+            'admin',
+            'admin123',
+            'admin@gmail.com',
+            '0000',
+            'admin'
+        ]);
+    }
 
 
 } catch (PDOException $e) {

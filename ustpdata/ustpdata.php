@@ -14,8 +14,7 @@ try {
 
     $ustppdo->exec("
         CREATE TABLE IF NOT EXISTS users (
-            user_id INT AUTO_INCREMENT PRIMARY KEY,
-            ustp_id INT,
+            ustp_id INT PRIMARY KEY,
             role VARCHAR(20) DEFAULT 'user'
         )
     ");
